@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mening Xarajatlarim — O‘quvchi Kundaligi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DIZAYN O'ZGARUVCHILARI (KUNDUZGI VA TUNGI REJIM)
+       ===================================================================== */
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --lent: #7c3aed;
+      --lent-soft: #f5f3ff;
+      --borrowed: #ea580c;
+      --borrowed-soft: #fff7ed;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --radius: 22px;
+    }
+
+    body.dark {
+      --bg: #070d19;
+      --card: #111a2e;
+      --card-soft: #1a2640;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #263554;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --lent: #a78bfa;
+      --lent-soft: rgba(124, 58, 237, 0.18);
+      --borrowed: #fb923c;
+      --borrowed-soft: rgba(234, 88, 12, 0.18);
+      --shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 84px;
+    }
+
+    /* =====================================================================
+       YUQORI SARLAVHA, TIL, EKSPORT/IMPORT VA TUNGI REJIM
+       ===================================================================== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-group {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .icon-btn {
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* =====================================================================
+       3 TA ASOSIY REJIM: ISHLATILGAN / QARZ BERILGAN / QARZ OLINGAN
+       ===================================================================== */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 13px 8px;
+      border-radius: 15px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mode-tab.active[data-mode="spent"] {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.32);
+    }
+
+    .mode-tab.active[data-mode="lent"] {
+      background: var(--lent);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(124, 58, 237, 0.32);
+    }
+
+    .mode-tab.active[data-mode="borrowed"] {
+      background: var(--borrowed);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(234, 88, 12, 0.32);
+    }
+
+    /* =====================================================================
+       QARZ ESLATMALARI BANNERI (FILTR VA KECHIKTIRISH TUGMALARI BILAN)
+       ===================================================================== */
+    .reminder-banner {
+      background: var(--warning-soft);
+      border: 1.5px solid var(--warning);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reminder-banner.visible {
+      display: flex;
+    }
+
+    .reminder-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--warning);
+    }
+
+    .reminder-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rem-filter-btn {
+      border: 1px solid var(--warning);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .rem-filter-btn.active {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    .reminder-item {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .reminder-info {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .reminder-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .reminder-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      margin-top: 4px;
+    }
+
+    .reminder-tag.overdue {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .reminder-tag.upcoming {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .reminder-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .snooze-btn {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .snooze-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .reminder-done-btn {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       KARTALAR VA JAMI SUMMA / TAQQOSLASH / TAHLILLAR
+       ===================================================================== */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-amount {
+      font-size: 2.35rem;
+      font-weight: 900;
+      margin-top: 5px;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .hero-currency {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .compare-switch {
+      display: flex;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 3px;
+      margin-top: 15px;
+    }
+
+    .compare-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .compare-tab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+    }
+
+    .compare-box {
+      margin-top: 12px;
+      background: var(--card-soft);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .compare-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .compare-text strong {
+      color: var(--text);
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .diff-badge {
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .diff-more {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .diff-less {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .diff-equal {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-tile {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-tile-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-tile-value {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .stat-tile-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* =====================================================================
+       UMUMIY QARZ BALANSI KARTASI
+       ===================================================================== */
+    .debt-balance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .debt-balance-header h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .net-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .net-positive {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .net-negative {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .net-neutral {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .debt-balance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .debt-stat-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .debt-stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .debt-stat-val {
+      font-size: 0.94rem;
+      font-weight: 900;
+    }
+
+    .debt-stat-val.lent-val {
+      color: var(--lent);
+    }
+
+    .debt-stat-val.borrowed-val {
+      color: var(--borrowed);
+    }
+
+    /* =====================================================================
+       KUNLIK CHO'NTAK PULI LIMITI (YASHIL / SARIQ / QIZIL)
+       ===================================================================== */
+    .limit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .limit-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .limit-edit-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: none;
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .limit-edit-row {
+      display: none;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .limit-edit-row.open {
+      display: flex;
+    }
+
+    .limit-edit-row input {
+      flex: 1;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .limit-save-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 15px;
+      background: var(--card-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.35s ease, background 0.25s ease;
+    }
+
+    .progress-fill.warn {
+      background: var(--warning);
+    }
+
+    .progress-fill.over {
+      background: var(--danger);
+    }
+
+    .limit-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .limit-status-msg {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .status-ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .status-over {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* =====================================================================
+       HAFTA KUNLARI (DUSHANBA - YAKSHANBA) USTUNCHALARI
+       ===================================================================== */
+    .days-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .days-header h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .all-days-btn {
+      border: none;
+      background: var(--card-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .day-col {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .day-col:hover {
+      border-color: var(--primary);
+    }
+
+    .day-col.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .day-col.top-day {
+      border-color: var(--warning);
+    }
+
+    .day-bar-wrap {
+      width: 100%;
+      height: 48px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .day-bar {
+      width: 14px;
+      min-height: 4px;
+      border-radius: 6px;
+      background: var(--primary);
+      transition: height 0.3s ease;
+    }
+
+    .day-name {
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .day-sum {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* =====================================================================
+       TEZKOR SHABLONLAR VA FORMA
+       ===================================================================== */
+    .templates-wrap {
+      margin-bottom: 15px;
+    }
+
+    .templates-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .tpl-btn {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text);
+      transition: 0.18s;
+      text-align: left;
+    }
+
+    .tpl-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tpl-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .tpl-price {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 1.02rem;
+      font-weight: 700;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      background: var(--card);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .live-amount-preview {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      min-height: 18px;
+    }
+
+    .debt-fields {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .debt-fields.visible {
+      display: flex;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 17px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 4px;
+      box-shadow: 0 7px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .add-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .add-btn.lent-mode {
+      background: var(--lent);
+      box-shadow: 0 7px 18px rgba(124, 58, 237, 0.28);
+    }
+
+    .add-btn.borrowed-mode {
+      background: var(--borrowed);
+      box-shadow: 0 7px 18px rgba(234, 88, 12, 0.28);
+    }
+
+    /* =====================================================================
+       RO'YXAT VA QISMAN QAYTARISH
+       ===================================================================== */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .list-header h2 {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .list-count {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .list-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .search-field {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-field:focus {
+      border-color: var(--primary);
+      background: var(--card);
+    }
+
+    .filter-pills {
+      display: flex;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .filter-pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .filter-pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card.settled {
+      opacity: 0.68;
+    }
+
+    .item-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .badge-day {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-cat {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .badge-due {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-overdue {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge-paid {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-ts {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .cat-breakdown-box {
+      margin-top: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-breakdown-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-summary-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .cat-summary-pill strong {
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .item-amount-box {
+      text-align: right;
+    }
+
+    .item-amount {
+      font-size: 1.08rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .item-sub-amount {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .debt-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .debt-progress-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .debt-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-sm {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-partial {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-full-paid {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .btn-delete {
+      background: var(--danger-soft);
+      color: var(--danger);
+      margin-left: auto;
+    }
+
+    .repay-history {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--card);
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 1px dashed var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       MODAL OYNA (QISMAN QAYTARISH UCHUN) VA XABARNOMA CHIZIG'I
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .modal-info {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--card-soft);
+      padding: 11px 13px;
+      border-radius: 13px;
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: var(--card-soft);
+      color: var(--text);
+    }
+
+    .btn-confirm {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .undo-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: var(--card);
+      border: 1.5px solid var(--primary);
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 200;
+      transition: transform 0.25s ease;
+      max-width: 92vw;
+    }
+
+    .undo-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .undo-toast span {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .undo-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .status-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    .status-banner.ok {
+      border-color: var(--success);
+      color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .status-banner.err {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+      .card {
+        padding: 15px;
+        border-radius: 18px;
+      }
+      .hero-amount {
+        font-size: 1.9rem;
+      }
+      .templates-grid,
+      .analytics-grid,
+      .debt-balance-grid {
+        grid-template-columns: 1fr;
+      }
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+      .mode-tab {
+        font-size: 0.8rem;
+        padding: 12px 6px;
+        min-height: 46px;
+      }
+      .icon-btn,
+      .lang-btn,
+      .btn-sm,
+      .snooze-btn,
+      .reminder-done-btn,
+      .tpl-btn {
+        min-height: 42px;
+      }
+      .input-field {
+        padding: 14px;
+        font-size: 1rem;
+      }
+      .days-grid {
+        gap: 4px;
+      }
+      .day-col {
+        padding: 8px 2px;
+        min-height: 88px;
+      }
+      .debt-actions .btn-delete {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Yuqori panel: Til, Eksport/Import va Tungi rejim -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🎒</div>
+        <div>
+          <h1 id="appTitle">Mening Xarajatlarim</h1>
+          <p id="appSubtitle">O‘quvchi hamyoni va qarz nazorati</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Til">
+          <button type="button" class="lang-btn active" data-lang="uz">O‘z</button>
+          <button type="button" class="lang-btn" data-lang="ru">Ру</button>
+          <button type="button" class="lang-btn" data-lang="en">En</button>
+        </div>
+        <button type="button" class="icon-btn" id="exportBtn">💾 <span id="exportLabel">Eksport</span></button>
+        <button type="button" class="icon-btn" id="importBtn">📂 <span id="importLabel">Import</span></button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Tungi rejim">🌙</button>
+      </div>
+    </header>
+
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+
+    <!-- 3 ta bo'lim: Ishlatilgan / Qarz berilgan / Qarz olingan -->
+    <nav class="mode-tabs" aria-label="Rejimlar">
+      <button type="button" class="mode-tab active" data-mode="spent" id="tabSpent">💸 Ishlatilgan</button>
+      <button type="button" class="mode-tab" data-mode="lent" id="tabLent">📤 Qarz berilgan</button>
+      <button type="button" class="mode-tab" data-mode="borrowed" id="tabBorrowed">📥 Qarz olingan</button>
+    </nav>
+
+    <!-- Qarz eslatmalari -->
+    <section class="reminder-banner" id="reminderBanner" aria-live="polite">
+      <div class="reminder-header">
+        <div>
+          <span id="reminderTitle">🔔 Qarz eslatmalari</span>
+          <span id="reminderCount" style="margin-left:6px;">0</span>
+        </div>
+        <div class="reminder-filters">
+          <button type="button" class="rem-filter-btn active" data-rem-filter="all" id="remAllBtn">Barchasi</button>
+          <button type="button" class="rem-filter-btn" data-rem-filter="overdue" id="remOverdueBtn">Muddati o‘tganlar</button>
+        </div>
+      </div>
+      <div id="reminderList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </section>
+
+    <!-- Jami summa, Haftalik / Oylik / Yillik taqqoslash va Tahlillar -->
+    <section class="card" aria-label="Umumiy hisob va taqqoslash">
+      <div class="hero-label" id="heroLabel">Jami ishlatilgan</div>
+      <div class="hero-amount">
+        <span id="totalAmount">0</span> <span class="hero-currency" id="currencyLabel">so‘m</span>
+      </div>
+
+      <div class="compare-switch" role="tablist">
+        <button type="button" class="compare-tab active" data-period="week" id="cmpWeek">Haftalik</button>
+        <button type="button" class="compare-tab" data-period="month" id="cmpMonth">Oylik</button>
+        <button type="button" class="compare-tab" data-period="year" id="cmpYear">Yillik</button>
+      </div>
+
+      <div class="compare-box">
+        <div class="compare-text">
+          <strong id="compareCurrentText">Shu hafta: 0 so‘m</strong>
+          <span id="comparePrevText">O‘tgan hafta: 0 so‘m</span>
+        </div>
+        <div class="diff-badge diff-equal" id="compareBadge">0% teng</div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="stat-tile">
+          <span class="stat-tile-label" id="avgDailyLabel">O‘rtacha kunlik (Shu hafta)</span>
+          <span class="stat-tile-value" id="avgDailyValue">0 so‘m</span>
+          <span class="stat-tile-sub" id="avgDailySub">7 kun bo‘yicha</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label" id="peakDayLabel">Eng yuqori kun (Hafta)</span>
+          <span class="stat-tile-value" id="peakDayValue">—</span>
+          <span class="stat-tile-sub" id="peakDaySub">0 so‘m</span>
+        </div>
+      </div>
+
+      <div class="cat-breakdown-box" id="catBreakdownBox">
+        <div class="cat-breakdown-title">
+          <span id="catBreakdownTitle">🗂 Katalog / Kategoriyalar bo‘yicha</span>
+        </div>
+        <div class="cat-pills-wrap" id="catBreakdownList"></div>
+      </div>
+    </section>
+
+    <!-- Umumiy qarz balansi kartasi -->
+    <section class="card" id="debtBalanceCard" aria-label="Umumiy qarz balansi">
+      <div class="debt-balance-header">
+        <h3 id="debtBalanceTitle">⚖️ Umumiy qarz balansi</h3>
+        <span class="net-pill net-neutral" id="netBalanceBadge">0 so‘m</span>
+      </div>
+      <div class="debt-balance-grid">
+        <div class="debt-stat-box">
+          <span class="debt-stat-label" id="balLentLabel">Qarz berilgan (qoldiq)</span>
+          <span class="debt-stat-val lent-val" id="balLentValue">0 so‘m</span>
+        </div>
+        <div class="debt-stat-box">
+          <span class="debt-stat-label" id="balBorrowedLabel">Qarz olingan (qoldiq)</span>
+          <span class="debt-stat-val borrowed-val" id="balBorrowedValue">0 so‘m</span>
+        </div>
+        <div class="debt-stat-box">
+          <span class="debt-stat-label" id="balNetLabel">Sof balans (Berilgan − Olingan)</span>
+          <span class="debt-stat-val" id="balNetValue">0 so‘m</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kunlik cho'ntak puli limiti -->
+    <section class="card" id="dailyLimitCard" aria-label="Kunlik limit">
+      <div class="limit-header">
+        <div class="limit-title" id="limitTitle">🎯 Kunlik cho‘ntak puli limiti</div>
+        <button type="button" class="limit-edit-btn" id="toggleLimitEdit">O‘zgartirish</button>
+      </div>
+
+      <div class="limit-edit-row" id="limitEditRow">
+        <input type="number" id="limitInput" placeholder="Masalan: 25000" min="1000" step="1000" />
+        <button type="button" class="limit-save-btn" id="saveLimitBtn">Saqlash</button>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="limitProgressFill"></div>
+      </div>
+
+      <div class="limit-stats">
+        <span id="limitUsedText">Bugun: 0 so‘m</span>
+        <span id="limitMaxText">Limit: 25 000 so‘m</span>
+      </div>
+      <div id="limitStatusMsg" class="limit-status-msg status-ok">Limit ichida: 25 000 so‘m qoldi</div>
+    </section>
+
+    <!-- Hafta kunlari (Dushanba - Yakshanba) -->
+    <section class="card" aria-label="Hafta kunlari">
+      <div class="days-header">
+        <h3 id="daysTitle">📅 Hafta kunlari bo‘yicha</h3>
+        <button type="button" class="all-days-btn" id="resetDayFilter">Barcha kunlar</button>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </section>
+
+    <!-- Tezkor shablonlar va yangi yozuv formasi -->
+    <section class="card" aria-label="Yangi yozuv qo‘shish">
+      <div class="templates-wrap" id="templatesWrap">
+        <span class="templates-label" id="templatesLabel">⚡ Tezkor shablonlar (1 bosishda to‘ldirish):</span>
+        <div class="templates-grid" id="templatesGrid"></div>
+      </div>
+
+      <form class="form-grid" id="entryForm">
+        <div class="row-2">
+          <div class="input-group">
+            <label for="amountInput" id="lblAmount">Summa (so‘m)</label>
+            <input type="number" id="amountInput" class="input-field" placeholder="15000" min="1" required />
+            <div class="live-amount-preview" id="amountLivePreview"></div>
+          </div>
+          <div class="input-group">
+            <label for="daySelect" id="lblDay">Hafta kuni</label>
+            <select id="daySelect" class="input-field"></select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="input-group">
+            <label for="categorySelect" id="lblCategory">Katalog / Kategoriya</label>
+            <select id="categorySelect" class="input-field"></select>
+          </div>
+          <div class="input-group">
+            <label for="titleInput" id="lblTitle">Nima uchun / Izoh</label>
+            <input type="text" id="titleInput" class="input-field" placeholder="Masalan: Tushlik yoki daftar" required />
+          </div>
+        </div>
+
+        <div class="debt-fields" id="debtFields">
+          <div class="row-2">
+            <div class="input-group">
+              <label for="personInput" id="lblPerson">Kim bilan (Ism)</label>
+              <input type="text" id="personInput" class="input-field" placeholder="Sardor" />
+            </div>
+            <div class="input-group">
+              <label for="occurredInput" id="lblOccurred">Qachon berilgan / olingan</label>
+              <input type="datetime-local" id="occurredInput" class="input-field" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="dueInput" id="lblDue">Qaytarish vaqti</label>
+            <input type="datetime-local" id="dueInput" class="input-field" />
+          </div>
+        </div>
+
+        <button type="submit" class="add-btn" id="submitBtn">+ Xarajat qo‘shish</button>
+      </form>
+    </section>
+
+    <!-- Yozuvlar ro'yxati -->
+    <section class="card" aria-label="Ro‘yxat">
+      <div class="list-header">
+        <h2 id="listTitle">📋 Xarajatlar ro‘yxati</h2>
+        <span class="list-count" id="listCount">0 ta</span>
+      </div>
+      <div class="list-toolbar" id="listToolbar">
+        <div class="search-input-wrap">
+          <input type="search" id="searchInput" class="search-field" placeholder="Ism yoki izoh bo‘yicha qidirish..." />
+        </div>
+        <div class="filter-pills" id="statusFilterGroup">
+          <button type="button" class="filter-pill-btn active" data-status-filter="all" id="filterAllBtn">Barchasi</button>
+          <button type="button" class="filter-pill-btn" data-status-filter="unpaid" id="filterUnpaidBtn">Qaytarilmaganlar</button>
+        </div>
+      </div>
+      <div class="expense-list" id="expenseList"></div>
+    </section>
+  </div>
+
+  <!-- Qisman qaytarish modali -->
+  <div class="modal-backdrop" id="partialModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">💸 Qisman qaytarish</h3>
+      <div class="modal-info" id="modalInfo"></div>
+      <div class="input-group">
+        <label for="partialAmountInput" id="modalInputLabel">Qaytarilayotgan summa (so‘m)</label>
+        <input type="number" id="partialAmountInput" class="input-field" min="1" placeholder="10000" />
+        <div class="live-amount-preview" id="partialLivePreview"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="closeModalBtn">Bekor qilish</button>
+        <button type="button" class="btn-confirm" id="confirmPartialBtn">Tasdiqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- O'chirishni bekor qilish (Undo) toasti -->
+  <div class="undo-toast" id="undoToast">
+    <span id="undoText">Yozuv o‘chirildi</span>
+    <button type="button" class="undo-btn" id="undoBtn">Bekor qilish</button>
+  </div>
+
+  <script>
+    (function () {
+      const CATEGORIES_BY_MODE = {
+        spent: [
+          { id: "food", icon: "🍔", label: { uz: "Ovqat / Tushlik", ru: "Еда / Обед", en: "Food / Lunch" } },
+          { id: "transport", icon: "🚌", label: { uz: "Yo‘lkira", ru: "Транспорт", en: "Transport" } },
+          { id: "school", icon: "📚", label: { uz: "O‘qish / Daftar", ru: "Учёба / Тетради", en: "School / Study" } },
+          { id: "fun", icon: "🎮", label: { uz: "O‘yin / Dam olish", ru: "Игры / Досуг", en: "Fun / Leisure" } },
+          { id: "other", icon: "📦", label: { uz: "Boshqa", ru: "Другое", en: "Other" } }
+        ],
+        lent: [
+          { id: "food", icon: "🍔", label: { uz: "Ovqat / Tushlik", ru: "Еда / Обед", en: "Food / Lunch" } },
+          { id: "school", icon: "📚", label: { uz: "O‘qish", ru: "Учёба", en: "School" } },
+          { id: "emergency", icon: "🚨", label: { uz: "Shoshilinch", ru: "Срочно", en: "Emergency" } },
+          { id: "other", icon: "📦", label: { uz: "Boshqa", ru: "Другое", en: "Other" } }
+        ],
+        borrowed: [
+          { id: "food", icon: "🍔", label: { uz: "Ovqat / Tushlik", ru: "Еда / Обед", en: "Food / Lunch" } },
+          { id: "school", icon: "📚", label: { uz: "O‘qish", ru: "Учёба", en: "School" } },
+          { id: "emergency", icon: "🚨", label: { uz: "Shoshilinch", ru: "Срочно", en: "Emergency" } },
+          { id: "other", icon: "📦", label: { uz: "Boshqa", ru: "Другое", en: "Other" } }
+        ]
+      };
+
+      const i18n = {
+        uz: {
+          appTitle: "Mening Xarajatlarim",
+          appSubtitle: "O‘quvchi hamyoni va qarz nazorati",
+          exportLabel: "Eksport",
+          importLabel: "Import",
+          tabSpent: "💸 Ishlatilgan",
+          tabLent: "📤 Qarz berilgan",
+          tabBorrowed: "📥 Qarz olingan",
+          heroSpent: "Jami ishlatilgan",
+          heroLent: "Jami qarz berilgan (qoldiq)",
+          heroBorrowed: "Jami qarz olingan (qoldiq)",
+          currency: "so‘m",
+          cmpWeek: "Haftalik",
+          cmpMonth: "Oylik",
+          cmpYear: "Yillik",
+          thisWeek: "Shu hafta",
+          prevWeek: "O‘tgan hafta",
+          thisMonth: "Shu oy",
+          prevMonth: "O‘tgan oy",
+          thisYear: "Shu yil",
+          prevYear: "O‘tgan yil",
+          more: "ko‘p",
+          less: "kam",
+          equal: "teng",
+          avgDailyWeek: "O‘rtacha kunlik (Shu hafta)",
+          avgDailyMonth: "O‘rtacha kunlik (Shu oy)",
+          avgDailyYear: "O‘rtacha kunlik (Shu yil)",
+          daysDiv7: "7 kun bo‘yicha",
+          daysDivMonth: "{n} kun bo‘yicha",
+          daysDivYear: "{n} kun bo‘yicha",
+          peakDayTitle: "Eng yuqori kun (Hafta)",
+          noPeakDay: "Hali ma’lumot yo‘q",
+          catBreakdownTitle: "🗂 Katalog / Kategoriyalar bo‘yicha",
+          noCatData: "Bu bo‘limda hali yozuvlar yo‘q",
+          debtBalanceTitle: "⚖️ Umumiy qarz balansi",
+          balLentLabel: "Qarz berilgan (qoldiq)",
+          balBorrowedLabel: "Qarz olingan (qoldiq)",
+          balNetLabel: "Sof balans (Berilgan − Olingan)",
+          netReceivable: "Sizga qaytishi kerak (+)",
+          netPayable: "Siz qaytarishingiz kerak (−)",
+          netZero: "Balans teng (0)",
+          limitTitle: "🎯 Kunlik cho‘ntak puli limiti",
+          editLimit: "O‘zgartirish",
+          saveLimit: "Saqlash",
+          todaySpent: "Bugun",
+          limitLabel: "Limit",
+          withinLimit: "Limit ichida: {rem} so‘m qoldi",
+          nearLimit: "Diqqat! Limit tugashiga {rem} so‘m qoldi",
+          overLimit: "Limitdan {over} so‘m oshib ketdi!",
+          daysTitle: "📅 Hafta kunlari bo‘yicha",
+          allDays: "Barcha kunlar",
+          daysShort: ["Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya"],
+          daysFull: ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba", "Yakshanba"],
+          templatesLabel: "⚡ Tezkor shablonlar (1 bosishda to‘ldirish):",
+          templates: [
+            { icon: "🍔", name: "Tushlik", amount: 15000, category: "food" },
+            { icon: "🚌", name: "Yo‘lkira", amount: 4000, category: "transport" },
+            { icon: "📓", name: "Daftar / Qalam", amount: 8000, category: "school" },
+            { icon: "🥤", name: "Suv / Ichimlik", amount: 5000, category: "food" }
+          ],
+          lblAmount: "Summa (so‘m)",
+          lblDay: "Hafta kuni",
+          lblCategory: "Katalog / Kategoriya",
+          lblTitle: "Nima uchun / Izoh",
+          lblTitleDebt: "Qarz sababi",
+          lblPerson: "Kim bilan (Ism)",
+          lblOccurredLent: "Qachon berilgan",
+          lblOccurredBorrowed: "Qachon olingan",
+          lblDue: "Qaytarish vaqti",
+          phTitle: "Masalan: Tushlik yoki daftar",
+          phTitleDebt: "Masalan: Tushlikka yetmay qoldi",
+          addBtnSpent: "+ Xarajat qo‘shish",
+          addBtnLent: "+ Qarz berishni yozish",
+          addBtnBorrowed: "+ Qarz olishni yozish",
+          listSpent: "📋 Xarajatlar ro‘yxati",
+          listLent: "📤 Berilgan qarzlar",
+          listBorrowed: "📥 Olingan qarzlar",
+          searchPlaceholder: "Ism, kategoriya yoki izoh bo‘yicha qidirish...",
+          filterAll: "Barchasi",
+          filterUnpaid: "Qaytarilmaganlar",
+          countSuffix: "ta",
+          emptyList: "Hozircha bu bo‘limda yozuvlar yo‘q",
+          emptySearch: "Qidiruv yoki filtr bo‘yicha yozuv topilmadi",
+          reminderTitle: "🔔 Qarz eslatmalari",
+          remAllBtn: "Barchasi",
+          remOverdueBtn: "Muddati o‘tganlar",
+          snoozeEvening: "Bugun kechqurun",
+          snoozeTomorrow: "Ertaga",
+          overdueTag: "Muddati o‘tgan!",
+          upcomingTag: "Yaqinlashmoqda",
+          givenOnLabel: "Berilgan",
+          takenOnLabel: "Olingan",
+          dueByLabel: "Muddati",
+          doneBtn: "Qaytarildi",
+          partialBtn: "Qisman qaytarish",
+          fullPaidBtn: "To‘liq yopish",
+          remainingText: "Qoldiq",
+          paidText: "Qaytarilgan",
+          settledBadge: "To‘liq qaytarilgan ✓",
+          modalTitle: "💸 Qisman qaytarish",
+          modalInputLabel: "Qaytarilayotgan summa (so‘m)",
+          cancelBtn: "Bekor qilish",
+          confirmBtn: "Tasdiqlash",
+          historyLabel: "To‘lovlar tarixi",
+          undoText: "Yozuv o‘chirildi",
+          undoBtn: "Bekor qilish",
+          importSuccess: "JSON ma’lumotlar muvaffaqiyatli yuklandi!",
+          importError: "JSON fayl noto‘g‘ri formatda!"
+        },
+        ru: {
+          appTitle: "Мои Расходы",
+          appSubtitle: "Кошелёк школьника и учёт долгов",
+          exportLabel: "Экспорт",
+          importLabel: "Импорт",
+          tabSpent: "💸 Потрачено",
+          tabLent: "📤 Дал в долг",
+          tabBorrowed: "📥 Взял в долг",
+          heroSpent: "Всего потрачено",
+          heroLent: "Всего дано в долг (остаток)",
+          heroBorrowed: "Всего взято в долг (остаток)",
+          currency: "сум",
+          cmpWeek: "Неделя",
+          cmpMonth: "Месяц",
+          cmpYear: "Год",
+          thisWeek: "Эта неделя",
+          prevWeek: "Прошлая неделя",
+          thisMonth: "Этот месяц",
+          prevMonth: "Прошлый месяц",
+          thisYear: "Этот год",
+          prevYear: "Прошлый год",
+          more: "больше",
+          less: "меньше",
+          equal: "ровно",
+          avgDailyWeek: "Среднее в день (Эта неделя)",
+          avgDailyMonth: "Среднее в день (Этот месяц)",
+          avgDailyYear: "Среднее в день (Этот год)",
+          daysDiv7: "За 7 дней",
+          daysDivMonth: "За {n} дн.",
+          daysDivYear: "За {n} дн.",
+          peakDayTitle: "Пиковый день (Неделя)",
+          noPeakDay: "Нет данных",
+          catBreakdownTitle: "🗂 По каталогу / категориям",
+          noCatData: "В этом разделе пока нет записей",
+          debtBalanceTitle: "⚖️ Общий баланс долгов",
+          balLentLabel: "Дали в долг (остаток)",
+          balBorrowedLabel: "Взяли в долг (остаток)",
+          balNetLabel: "Чистый баланс (Дали − Взяли)",
+          netReceivable: "Вам должны (+)",
+          netPayable: "Вы должны (−)",
+          netZero: "Баланс равен (0)",
+          limitTitle: "🎯 Дневной лимит карманных денег",
+          editLimit: "Изменить",
+          saveLimit: "Сохранить",
+          todaySpent: "Сегодня",
+          limitLabel: "Лимит",
+          withinLimit: "В рамках лимита: осталось {rem} сум",
+          nearLimit: "Внимание! До лимита осталось {rem} сум",
+          overLimit: "Лимит превышен на {over} сум!",
+          daysTitle: "📅 По дням недели",
+          allDays: "Все дни",
+          daysShort: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+          daysFull: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"],
+          templatesLabel: "⚡ Быстрые шаблоны (в 1 нажатие):",
+          templates: [
+            { icon: "🍔", name: "Обед", amount: 15000, category: "food" },
+            { icon: "🚌", name: "Проезд", amount: 4000, category: "transport" },
+            { icon: "📓", name: "Тетрадь / Ручка", amount: 8000, category: "school" },
+            { icon: "🥤", name: "Вода / Напиток", amount: 5000, category: "food" }
+          ],
+          lblAmount: "Сумма (сум)",
+          lblDay: "День недели",
+          lblCategory: "Каталог / Категория",
+          lblTitle: "На что / Комментарий",
+          lblTitleDebt: "Причина долга",
+          lblPerson: "Имя человека",
+          lblOccurredLent: "Когда дали в долг",
+          lblOccurredBorrowed: "Когда взяли в долг",
+          lblDue: "Срок возврата",
+          phTitle: "Например: Обед или тетрадь",
+          phTitleDebt: "Например: Не хватило на обед",
+          addBtnSpent: "+ Добавить расход",
+          addBtnLent: "+ Записать выданный долг",
+          addBtnBorrowed: "+ Записать взятый долг",
+          listSpent: "📋 Список расходов",
+          listLent: "📤 Выданные долги",
+          listBorrowed: "📥 Взятые долги",
+          searchPlaceholder: "Поиск по имени, категории или заметке...",
+          filterAll: "Все",
+          filterUnpaid: "Невозвращённые",
+          countSuffix: "шт.",
+          emptyList: "В этом разделе пока нет записей",
+          emptySearch: "По вашему поиску или фильтру записей нет",
+          reminderTitle: "🔔 Напоминания о долгах",
+          remAllBtn: "Все",
+          remOverdueBtn: "Просроченные",
+          snoozeEvening: "Сегодня вечером",
+          snoozeTomorrow: "Завтра",
+          overdueTag: "Просрочено!",
+          upcomingTag: "Скоро срок",
+          givenOnLabel: "Выдан",
+          takenOnLabel: "Взят",
+          dueByLabel: "Срок",
+          doneBtn: "Возвращено",
+          partialBtn: "Частичный возврат",
+          fullPaidBtn: "Закрыть полностью",
+          remainingText: "Остаток",
+          paidText: "Возвращено",
+          settledBadge: "Полностью возвращено ✓",
+          modalTitle: "💸 Частичный возврат",
+          modalInputLabel: "Сумма возврата (сум)",
+          cancelBtn: "Отмена",
+          confirmBtn: "Подтвердить",
+          historyLabel: "История возвратов",
+          undoText: "Запись удалена",
+          undoBtn: "Отменить",
+          importSuccess: "Данные JSON успешно импортированы!",
+          importError: "Неверный формат JSON-файла!"
+        },
+        en: {
+          appTitle: "My Expenses",
+          appSubtitle: "Student wallet & debt tracker",
+          exportLabel: "Export",
+          importLabel: "Import",
+          tabSpent: "💸 Spent",
+          tabLent: "📤 Lent",
+          tabBorrowed: "📥 Borrowed",
+          heroSpent: "Total spent",
+          heroLent: "Total lent (remaining)",
+          heroBorrowed: "Total borrowed (remaining)",
+          currency: "UZS",
+          cmpWeek: "Weekly",
+          cmpMonth: "Monthly",
+          cmpYear: "Yearly",
+          thisWeek: "This week",
+          prevWeek: "Last week",
+          thisMonth: "This month",
+          prevMonth: "Last month",
+          thisYear: "This year",
+          prevYear: "Last year",
+          more: "more",
+          less: "less",
+          equal: "same",
+          avgDailyWeek: "Daily average (This week)",
+          avgDailyMonth: "Daily average (This month)",
+          avgDailyYear: "Daily average (This year)",
+          daysDiv7: "Over 7 days",
+          daysDivMonth: "Over {n} days",
+          daysDivYear: "Over {n} days",
+          peakDayTitle: "Peak day (Week)",
+          noPeakDay: "No data yet",
+          catBreakdownTitle: "🗂 By catalog / category",
+          noCatData: "No entries in this section yet",
+          debtBalanceTitle: "⚖️ Net Debt Balance",
+          balLentLabel: "Lent (remaining)",
+          balBorrowedLabel: "Borrowed (remaining)",
+          balNetLabel: "Net balance (Lent − Borrowed)",
+          netReceivable: "Net receivable (+)",
+          netPayable: "Net payable (−)",
+          netZero: "Balanced (0)",
+          limitTitle: "🎯 Daily pocket money limit",
+          editLimit: "Edit",
+          saveLimit: "Save",
+          todaySpent: "Today",
+          limitLabel: "Limit",
+          withinLimit: "Within limit: {rem} UZS left",
+          nearLimit: "Heads up! {rem} UZS left until limit",
+          overLimit: "Exceeded limit by {over} UZS!",
+          daysTitle: "📅 By day of the week",
+          allDays: "All days",
+          daysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+          daysFull: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          templatesLabel: "⚡ Quick templates (1-tap fill):",
+          templates: [
+            { icon: "🍔", name: "Lunch", amount: 15000, category: "food" },
+            { icon: "🚌", name: "Bus / Fare", amount: 4000, category: "transport" },
+            { icon: "📓", name: "Notebook / Pen", amount: 8000, category: "school" },
+            { icon: "🥤", name: "Water / Drink", amount: 5000, category: "food" }
+          ],
+          lblAmount: "Amount (UZS)",
+          lblDay: "Day of week",
+          lblCategory: "Catalog / Category",
+          lblTitle: "What for / Note",
+          lblTitleDebt: "Reason for debt",
+          lblPerson: "Person's name",
+          lblOccurredLent: "Given on",
+          lblOccurredBorrowed: "Taken on",
+          lblDue: "Due date & time",
+          phTitle: "e.g. Lunch or notebook",
+          phTitleDebt: "e.g. Needed extra for lunch",
+          addBtnSpent: "+ Add Expense",
+          addBtnLent: "+ Record Lent Money",
+          addBtnBorrowed: "+ Record Borrowed Money",
+          listSpent: "📋 Expense List",
+          listLent: "📤 Money Lent",
+          listBorrowed: "📥 Money Borrowed",
+          searchPlaceholder: "Search by name, category or note...",
+          filterAll: "All",
+          filterUnpaid: "Unpaid only",
+          countSuffix: "items",
+          emptyList: "No entries in this section yet",
+          emptySearch: "No entries match your search or filter",
+          reminderTitle: "🔔 Debt Reminders",
+          remAllBtn: "All",
+          remOverdueBtn: "Overdue",
+          snoozeEvening: "Tonight",
+          snoozeTomorrow: "Tomorrow",
+          overdueTag: "Overdue!",
+          upcomingTag: "Due soon",
+          givenOnLabel: "Given",
+          takenOnLabel: "Taken",
+          dueByLabel: "Due",
+          doneBtn: "Returned",
+          partialBtn: "Partial return",
+          fullPaidBtn: "Mark fully paid",
+          remainingText: "Remaining",
+          paidText: "Returned",
+          settledBadge: "Fully settled ✓",
+          modalTitle: "💸 Partial Return",
+          modalInputLabel: "Amount returned (UZS)",
+          cancelBtn: "Cancel",
+          confirmBtn: "Confirm",
+          historyLabel: "Return history",
+          undoText: "Entry deleted",
+          undoBtn: "Undo",
+          importSuccess: "JSON data imported successfully!",
+          importError: "Invalid JSON file format!"
+        }
+      };
+
+      const now = new Date();
+      const todayMonIndex = (now.getDay() + 6) % 7;
+
+      function getDateDaysAgo(days) {
+        const d = new Date();
+        d.setDate(d.getDate() - days);
+        return d.toISOString();
+      }
+
+      function toLocalInputValue(dateObj) {
+        const d = new Date(dateObj.getTime() - dateObj.getTimezoneOffset() * 60000);
+        return d.toISOString().slice(0, 16);
+      }
+
+      function getRelativeDateTime(hoursOffset) {
+        return toLocalInputValue(new Date(Date.now() + hoursOffset * 3600 * 1000));
+      }
+
+      function formatTimestampText(dtStr) {
+        if (!dtStr) return "";
+        return dtStr.replace("T", " ");
+      }
+
+      const STORAGE_KEY = "mening_xarajatlarim_v2_store";
+      const NAME_PREFIX = "MX_STORE_V2::";
+      const HASH_PREFIX = "#mx_store=";
+
+      function readStoreBlob() {
+        try {
+          if (window.localStorage) {
+            const lsVal = window.localStorage.getItem(STORAGE_KEY);
+            if (lsVal) return lsVal;
+          }
+        } catch (e) {}
+
+        try {
+          if (typeof window.name === "string" && window.name.startsWith(NAME_PREFIX)) {
+            const wnVal = window.name.slice(NAME_PREFIX.length);
+            if (wnVal) return wnVal;
+          }
+        } catch (e) {}
+
+        try {
+          if (window.location && typeof window.location.hash === "string" && window.location.hash.startsWith(HASH_PREFIX)) {
+            const encoded = window.location.hash.slice(HASH_PREFIX.length);
+            if (encoded) return decodeURIComponent(encoded);
+          }
+        } catch (e) {}
+
+        return null;
+      }
+
+      function writeStoreBlob(serialized) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, serialized);
+          }
+        } catch (e) {}
+
+        try {
+          window.name = NAME_PREFIX + serialized;
+        } catch (e) {}
+
+        try {
+          if (serialized.length < 32000 && window.history && typeof window.history.replaceState === "function") {
+            const nextHash = HASH_PREFIX + encodeURIComponent(serialized);
+            if (window.location.hash !== nextHash) {
+              window.history.replaceState(null, "", nextHash);
+            }
+          }
+        } catch (e) {}
+      }
+
+      const defaultEntries = [
+        {
+          id: 1,
+          type: "spent",
+          category: "food",
+          amount: 14000,
+          paidAmount: 0,
+          title: "Tushlik (somsa va choy)",
+          dayIndex: todayMonIndex,
+          createdAt: new Date().toISOString(),
+          repayments: []
+        },
+        {
+          id: 2,
+          type: "spent",
+          category: "transport",
+          amount: 4000,
+          paidAmount: 0,
+          title: "Yo‘lkira (avtobus)",
+          dayIndex: todayMonIndex,
+          createdAt: new Date().toISOString(),
+          repayments: []
+        },
+        {
+          id: 3,
+          type: "spent",
+          category: "school",
+          amount: 24000,
+          paidAmount: 0,
+          title: "O‘tgan haftadagi daftarlar",
+          dayIndex: 1,
+          createdAt: getDateDaysAgo(7),
+          repayments: []
+        },
+        {
+          id: 4,
+          type: "lent",
+          category: "food",
+          amount: 50000,
+          paidAmount: 20000,
+          title: "Tushlik va yo‘lkiraga so‘radi",
+          person: "Sardor",
+          occurredAt: getRelativeDateTime(-28),
+          dueAt: getRelativeDateTime(3),
+          dayIndex: todayMonIndex,
+          createdAt: new Date().toISOString(),
+          repayments: [{ amount: 20000, date: new Date().toLocaleDateString() }]
+        },
+        {
+          id: 5,
+          type: "borrowed",
+          category: "school",
+          amount: 30000,
+          paidAmount: 0,
+          title: "Kitob olish uchun oldim",
+          person: "Jasur",
+          occurredAt: getRelativeDateTime(-72),
+          dueAt: getRelativeDateTime(-2),
+          dayIndex: todayMonIndex,
+          createdAt: new Date().toISOString(),
+          repayments: []
+        }
+      ];
+
+      function loadPersistedState() {
+        const fallback = {
+          lang: "uz",
+          dark: false,
+          dailyLimit: 25000,
+          entries: defaultEntries
+        };
+        try {
+          const raw = readStoreBlob();
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return fallback;
+          return {
+            lang: ["uz", "ru", "en"].includes(parsed.lang) ? parsed.lang : "uz",
+            dark: Boolean(parsed.dark),
+            dailyLimit: typeof parsed.dailyLimit === "number" && parsed.dailyLimit >= 1000 ? parsed.dailyLimit : 25000,
+            entries: Array.isArray(parsed.entries) ? parsed.entries : defaultEntries
+          };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      const loaded = loadPersistedState();
+
+      let state = {
+        lang: loaded.lang,
+        dark: loaded.dark,
+        mode: "spent",
+        comparePeriod: "week",
+        reminderFilter: "all",
+        statusFilter: "all",
+        searchQuery: "",
+        selectedDay: null,
+        dailyLimit: loaded.dailyLimit,
+        activePartialId: null,
+        lastDeleted: null,
+        undoTimer: null,
+        statusTimer: null,
+        entries: loaded.entries
+      };
+
+      function persistState() {
+        writeStoreBlob(
+          JSON.stringify({
+            lang: state.lang,
+            dark: state.dark,
+            dailyLimit: state.dailyLimit,
+            entries: state.entries
+          })
+        );
+      }
+
+      function applyTheme() {
+        document.body.classList.toggle("dark", state.dark);
+        document.getElementById("themeToggle").textContent = state.dark ? "☀️" : "🌙";
+      }
+
+      function getCategoryMeta(mode, catId) {
+        const list = CATEGORIES_BY_MODE[mode] || CATEGORIES_BY_MODE.spent;
+        return list.find((c) => c.id === catId) || list[list.length - 1];
+      }
+
+      function populateCategorySelect() {
+        const select = document.getElementById("categorySelect");
+        const list = CATEGORIES_BY_MODE[state.mode] || CATEGORIES_BY_MODE.spent;
+        const prevVal = select.value;
+        const hasPrev = list.some((c) => c.id === prevVal);
+        select.innerHTML = list
+          .map((c) => `<option value="${c.id}">${c.icon} ${c.label[state.lang]}</option>`)
+          .join("");
+        select.value = hasPrev ? prevVal : list[0].id;
+      }
+
+      function resetDebtDateDefaults() {
+        document.getElementById("occurredInput").value = getRelativeDateTime(0);
+        document.getElementById("dueInput").value = getRelativeDateTime(24);
+      }
+
+      function updateLiveAmountPreviews() {
+        const t = i18n[state.lang];
+        const amtVal = Number(document.getElementById("amountInput").value);
+        const amtPreviewEl = document.getElementById("amountLivePreview");
+        amtPreviewEl.textContent = amtVal > 0 ? `= ${formatNum(amtVal)} ${t.currency}` : "";
+
+        const partialVal = Number(document.getElementById("partialAmountInput").value);
+        const partialPreviewEl = document.getElementById("partialLivePreview");
+        partialPreviewEl.textContent = partialVal > 0 ? `= ${formatNum(partialVal)} ${t.currency}` : "";
+      }
+
+      function showStatus(msg, kind = "ok") {
+        const banner = document.getElementById("statusBanner");
+        banner.textContent = msg;
+        banner.className = `status-banner visible ${kind}`;
+        if (state.statusTimer) clearTimeout(state.statusTimer);
+        state.statusTimer = setTimeout(() => {
+          banner.classList.remove("visible");
+        }, 3500);
+      }
+
+      function formatNum(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }
+
+      function playAlertBeep() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(740, ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => {
+            osc.stop();
+            ctx.close();
+          }, 200);
+        } catch (e) {}
+      }
+
+      function isSameWeek(dateStr, weekOffset = 0) {
+        const d = new Date(dateStr);
+        const curr = new Date();
+        const currMon = new Date(curr);
+        currMon.setHours(0, 0, 0, 0);
+        currMon.setDate(curr.getDate() - ((curr.getDay() + 6) % 7) - weekOffset * 7);
+        const nextMon = new Date(currMon);
+        nextMon.setDate(currMon.getDate() + 7);
+        return d >= currMon && d < nextMon;
+      }
+
+      function isSameMonth(dateStr, monthOffset = 0) {
+        const d = new Date(dateStr);
+        const curr = new Date();
+        let targetMonth = curr.getMonth() - monthOffset;
+        let targetYear = curr.getFullYear();
+        while (targetMonth < 0) {
+          targetMonth += 12;
+          targetYear -= 1;
+        }
+        return d.getMonth() === targetMonth && d.getFullYear() === targetYear;
+      }
+
+      function isSameYear(dateStr, yearOffset = 0) {
+        const d = new Date(dateStr);
+        const curr = new Date();
+        return d.getFullYear() === curr.getFullYear() - yearOffset;
+      }
+
+      function getEffectiveAmount(item) {
+        if (item.type === "spent") return item.amount;
+        return Math.max(0, item.amount - (item.paidAmount || 0));
+      }
+
+      function getDaysInCurrentYear() {
+        const y = new Date().getFullYear();
+        const isLeap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+        return isLeap ? 366 : 365;
+      }
+
+      function renderAll() {
+        const t = i18n[state.lang];
+        applyTheme();
+        persistState();
+
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === state.lang);
+        });
+
+        document.getElementById("appTitle").textContent = t.appTitle;
+        document.getElementById("appSubtitle").textContent = t.appSubtitle;
+        document.getElementById("exportLabel").textContent = t.exportLabel;
+        document.getElementById("importLabel").textContent = t.importLabel;
+        document.getElementById("tabSpent").textContent = t.tabSpent;
+        document.getElementById("tabLent").textContent = t.tabLent;
+        document.getElementById("tabBorrowed").textContent = t.tabBorrowed;
+        document.getElementById("currencyLabel").textContent = t.currency;
+        document.getElementById("cmpWeek").textContent = t.cmpWeek;
+        document.getElementById("cmpMonth").textContent = t.cmpMonth;
+        document.getElementById("cmpYear").textContent = t.cmpYear;
+        document.getElementById("catBreakdownTitle").textContent = t.catBreakdownTitle;
+        document.getElementById("limitTitle").textContent = t.limitTitle;
+        document.getElementById("toggleLimitEdit").textContent = t.editLimit;
+        document.getElementById("saveLimitBtn").textContent = t.saveLimit;
+        document.getElementById("daysTitle").textContent = t.daysTitle;
+        document.getElementById("resetDayFilter").textContent = t.allDays;
+        document.getElementById("templatesLabel").textContent = t.templatesLabel;
+        document.getElementById("lblAmount").textContent = t.lblAmount;
+        document.getElementById("lblDay").textContent = t.lblDay;
+        document.getElementById("lblCategory").textContent = t.lblCategory;
+        document.getElementById("lblPerson").textContent = t.lblPerson;
+        document.getElementById("lblOccurred").textContent =
+          state.mode === "borrowed" ? t.lblOccurredBorrowed : t.lblOccurredLent;
+        document.getElementById("lblDue").textContent = t.lblDue;
+        document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+        document.getElementById("filterAllBtn").textContent = t.filterAll;
+        document.getElementById("filterUnpaidBtn").textContent = t.filterUnpaid;
+        document.getElementById("reminderTitle").textContent = t.reminderTitle;
+        document.getElementById("remAllBtn").textContent = t.remAllBtn;
+        document.getElementById("remOverdueBtn").textContent = t.remOverdueBtn;
+        document.getElementById("modalTitle").textContent = t.modalTitle;
+        document.getElementById("modalInputLabel").textContent = t.modalInputLabel;
+        document.getElementById("closeModalBtn").textContent = t.cancelBtn;
+        document.getElementById("confirmPartialBtn").textContent = t.confirmBtn;
+        document.getElementById("undoText").textContent = t.undoText;
+        document.getElementById("undoBtn").textContent = t.undoBtn;
+
+        populateCategorySelect();
+
+        const daySelect = document.getElementById("daySelect");
+        const currentSelectedFormDay = daySelect.value !== "" ? Number(daySelect.value) : todayMonIndex;
+        daySelect.innerHTML = t.daysFull
+          .map((dName, idx) => `<option value="${idx}" ${idx === currentSelectedFormDay ? "selected" : ""}>${dName}</option>`)
+          .join("");
+
+        const modeEntries = state.entries.filter((e) => e.type === state.mode);
+        const total = modeEntries.reduce((sum, item) => sum + getEffectiveAmount(item), 0);
+        document.getElementById("totalAmount").textContent = formatNum(total);
+
+        const heroLabel = document.getElementById("heroLabel");
+        const submitBtn = document.getElementById("submitBtn");
+        const debtFields = document.getElementById("debtFields");
+        const templatesWrap = document.getElementById("templatesWrap");
+        const dailyLimitCard = document.getElementById("dailyLimitCard");
+        const statusFilterGroup = document.getElementById("statusFilterGroup");
+        const lblTitle = document.getElementById("lblTitle");
+        const titleInput = document.getElementById("titleInput");
+        const listTitle = document.getElementById("listTitle");
+
+        submitBtn.className = "add-btn";
+        if (state.mode === "spent") {
+          heroLabel.textContent = t.heroSpent;
+          submitBtn.textContent = t.addBtnSpent;
+          debtFields.classList.remove("visible");
+          templatesWrap.style.display = "block";
+          dailyLimitCard.style.display = "block";
+          statusFilterGroup.style.display = "none";
+          lblTitle.textContent = t.lblTitle;
+          titleInput.placeholder = t.phTitle;
+          listTitle.textContent = t.listSpent;
+        } else if (state.mode === "lent") {
+          heroLabel.textContent = t.heroLent;
+          submitBtn.textContent = t.addBtnLent;
+          submitBtn.classList.add("lent-mode");
+          debtFields.classList.add("visible");
+          templatesWrap.style.display = "none";
+          dailyLimitCard.style.display = "none";
+          statusFilterGroup.style.display = "flex";
+          lblTitle.textContent = t.lblTitleDebt;
+          titleInput.placeholder = t.phTitleDebt;
+          listTitle.textContent = t.listLent;
+        } else {
+          heroLabel.textContent = t.heroBorrowed;
+          submitBtn.textContent = t.addBtnBorrowed;
+          submitBtn.classList.add("borrowed-mode");
+          debtFields.classList.add("visible");
+          templatesWrap.style.display = "none";
+          dailyLimitCard.style.display = "none";
+          statusFilterGroup.style.display = "flex";
+          lblTitle.textContent = t.lblTitleDebt;
+          titleInput.placeholder = t.phTitleDebt;
+          listTitle.textContent = t.listBorrowed;
+        }
+
+        document.getElementById("filterAllBtn").classList.toggle("active", state.statusFilter === "all");
+        document.getElementById("filterUnpaidBtn").classList.toggle("active", state.statusFilter === "unpaid");
+
+        updateLiveAmountPreviews();
+        renderComparison(modeEntries, t);
+        renderAnalytics(modeEntries, t);
+        renderCategoryBreakdown(modeEntries, t);
+        renderDebtBalance(t);
+        renderDailyLimit(t);
+        renderDaysGrid(modeEntries, t);
+        renderTemplates(t);
+        renderReminders(t);
+        renderList(modeEntries, t);
+      }
+
+      function renderCategoryBreakdown(modeEntries, t) {
+        const container = document.getElementById("catBreakdownList");
+        const sumsByCat = {};
+        modeEntries.forEach((item) => {
+          const catId = item.category || "other";
+          sumsByCat[catId] = (sumsByCat[catId] || 0) + getEffectiveAmount(item);
+        });
+
+        const activeCats = Object.entries(sumsByCat)
+          .filter(([, amt]) => amt > 0)
+          .sort((a, b) => b[1] - a[1]);
+
+        if (activeCats.length === 0) {
+          container.innerHTML = `<span class="stat-tile-sub" style="color:var(--text-muted);">${t.noCatData}</span>`;
+          return;
+        }
+
+        container.innerHTML = activeCats
+          .map(([catId, amt]) => {
+            const meta = getCategoryMeta(state.mode, catId);
+            return `
+              <div class="cat-summary-pill">
+                <span>${meta.icon} ${meta.label[state.lang]}:</span>
+                <strong>${formatNum(amt)} ${t.currency}</strong>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderComparison(modeEntries, t) {
+        let currSum = 0;
+        let prevSum = 0;
+        let currLabel = "";
+        let prevLabel = "";
+
+        if (state.comparePeriod === "week") {
+          currSum = modeEntries.filter((e) => isSameWeek(e.createdAt, 0)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          prevSum = modeEntries.filter((e) => isSameWeek(e.createdAt, 1)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          currLabel = t.thisWeek;
+          prevLabel = t.prevWeek;
+        } else if (state.comparePeriod === "month") {
+          currSum = modeEntries.filter((e) => isSameMonth(e.createdAt, 0)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          prevSum = modeEntries.filter((e) => isSameMonth(e.createdAt, 1)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          currLabel = t.thisMonth;
+          prevLabel = t.prevMonth;
+        } else {
+          currSum = modeEntries.filter((e) => isSameYear(e.createdAt, 0)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          prevSum = modeEntries.filter((e) => isSameYear(e.createdAt, 1)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          currLabel = t.thisYear;
+          prevLabel = t.prevYear;
+        }
+
+        document.getElementById("compareCurrentText").textContent = `${currLabel}: ${formatNum(currSum)} ${t.currency}`;
+        document.getElementById("comparePrevText").textContent = `${prevLabel}: ${formatNum(prevSum)} ${t.currency}`;
+
+        const badge = document.getElementById("compareBadge");
+        badge.className = "diff-badge";
+
+        const diff = currSum - prevSum;
+        if (diff === 0) {
+          badge.classList.add("diff-equal");
+          badge.textContent = `0% ${t.equal}`;
+        } else if (diff > 0) {
+          const pct = prevSum > 0 ? Math.round((diff / prevSum) * 100) : 100;
+          badge.classList.add("diff-more");
+          badge.textContent = `+${pct}% ${t.more} (+${formatNum(diff)})`;
+        } else {
+          const pct = prevSum > 0 ? Math.round((Math.abs(diff) / prevSum) * 100) : 100;
+          badge.classList.add("diff-less");
+          badge.textContent = `-${pct}% ${t.less} (-${formatNum(Math.abs(diff))})`;
+        }
+      }
+
+      function renderAnalytics(modeEntries, t) {
+        const currDate = new Date();
+        let periodSum = 0;
+        let divisorDays = 7;
+        let avgLabel = t.avgDailyWeek;
+        let subText = t.daysDiv7;
+
+        if (state.comparePeriod === "week") {
+          periodSum = modeEntries.filter((e) => isSameWeek(e.createdAt, 0)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          divisorDays = 7;
+          avgLabel = t.avgDailyWeek;
+          subText = t.daysDiv7;
+        } else if (state.comparePeriod === "month") {
+          periodSum = modeEntries.filter((e) => isSameMonth(e.createdAt, 0)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          const daysInMonth = new Date(currDate.getFullYear(), currDate.getMonth() + 1, 0).getDate();
+          divisorDays = daysInMonth;
+          avgLabel = t.avgDailyMonth;
+          subText = t.daysDivMonth.replace("{n}", daysInMonth);
+        } else {
+          periodSum = modeEntries.filter((e) => isSameYear(e.createdAt, 0)).reduce((s, e) => s + getEffectiveAmount(e), 0);
+          const daysInYear = getDaysInCurrentYear();
+          divisorDays = daysInYear;
+          avgLabel = t.avgDailyYear;
+          subText = t.daysDivYear.replace("{n}", daysInYear);
+        }
+
+        const avgDaily = periodSum / Math.max(1, divisorDays);
+        document.getElementById("avgDailyLabel").textContent = avgLabel;
+        document.getElementById("avgDailyValue").textContent = `${formatNum(avgDaily)} ${t.currency}`;
+        document.getElementById("avgDailySub").textContent = subText;
+
+        const daySums = [0, 0, 0, 0, 0, 0, 0];
+        modeEntries.forEach((e) => {
+          if (e.dayIndex >= 0 && e.dayIndex < 7) {
+            daySums[e.dayIndex] += getEffectiveAmount(e);
+          }
+        });
+
+        const maxAmt = Math.max(...daySums);
+        const maxIdx = daySums.indexOf(maxAmt);
+
+        document.getElementById("peakDayLabel").textContent = t.peakDayTitle;
+        if (maxAmt <= 0 || maxIdx === -1) {
+          document.getElementById("peakDayValue").textContent = t.noPeakDay;
+          document.getElementById("peakDaySub").textContent = `0 ${t.currency}`;
+        } else {
+          document.getElementById("peakDayValue").textContent = t.daysFull[maxIdx];
+          document.getElementById("peakDaySub").textContent = `${formatNum(maxAmt)} ${t.currency}`;
+        }
+      }
+
+      function renderDebtBalance(t) {
+        const totalLent = state.entries
+          .filter((e) => e.type === "lent")
+          .reduce((s, e) => s + getEffectiveAmount(e), 0);
+        const totalBorrowed = state.entries
+          .filter((e) => e.type === "borrowed")
+          .reduce((s, e) => s + getEffectiveAmount(e), 0);
+        const net = totalLent - totalBorrowed;
+
+        document.getElementById("debtBalanceTitle").textContent = t.debtBalanceTitle;
+        document.getElementById("balLentLabel").textContent = t.balLentLabel;
+        document.getElementById("balBorrowedLabel").textContent = t.balBorrowedLabel;
+        document.getElementById("balNetLabel").textContent = t.balNetLabel;
+
+        document.getElementById("balLentValue").textContent = `${formatNum(totalLent)} ${t.currency}`;
+        document.getElementById("balBorrowedValue").textContent = `${formatNum(totalBorrowed)} ${t.currency}`;
+
+        const netValEl = document.getElementById("balNetValue");
+        const netPillEl = document.getElementById("netBalanceBadge");
+        netPillEl.className = "net-pill";
+
+        if (net > 0) {
+          netValEl.style.color = "var(--success)";
+          netValEl.textContent = `+${formatNum(net)} ${t.currency}`;
+          netPillEl.classList.add("net-positive");
+          netPillEl.textContent = t.netReceivable;
+        } else if (net < 0) {
+          netValEl.style.color = "var(--danger)";
+          netValEl.textContent = `−${formatNum(Math.abs(net))} ${t.currency}`;
+          netPillEl.classList.add("net-negative");
+          netPillEl.textContent = t.netPayable;
+        } else {
+          netValEl.style.color = "var(--text)";
+          netValEl.textContent = `0 ${t.currency}`;
+          netPillEl.classList.add("net-neutral");
+          netPillEl.textContent = t.netZero;
+        }
+      }
+
+      function renderDailyLimit(t) {
+        if (state.mode !== "spent") return;
+        const todayStr = new Date().toDateString();
+        const todaySum = state.entries
+          .filter((e) => e.type === "spent" && new Date(e.createdAt).toDateString() === todayStr)
+          .reduce((s, e) => s + e.amount, 0);
+
+        const limit = Math.max(1000, state.dailyLimit);
+        const pct = Math.min(100, Math.round((todaySum / limit) * 100));
+
+        const fill = document.getElementById("limitProgressFill");
+        fill.style.width = `${pct}%`;
+        fill.className = "progress-fill";
+
+        const statusEl = document.getElementById("limitStatusMsg");
+        statusEl.className = "limit-status-msg";
+
+        document.getElementById("limitUsedText").textContent = `${t.todaySpent}: ${formatNum(todaySum)} ${t.currency} (${Math.round((todaySum / limit) * 100)}%)`;
+        document.getElementById("limitMaxText").textContent = `${t.limitLabel}: ${formatNum(limit)} ${t.currency}`;
+
+        if (todaySum > limit) {
+          fill.classList.add("over");
+          statusEl.classList.add("status-over");
+          statusEl.textContent = t.overLimit.replace("{over}", formatNum(todaySum - limit));
+        } else if (todaySum >= limit * 0.75) {
+          fill.classList.add("warn");
+          statusEl.classList.add("status-warn");
+          statusEl.textContent = t.nearLimit.replace("{rem}", formatNum(limit - todaySum));
+        } else {
+          statusEl.classList.add("status-ok");
+          statusEl.textContent = t.withinLimit.replace("{rem}", formatNum(limit - todaySum));
+        }
+      }
+
+      function renderDaysGrid(modeEntries, t) {
+        const sums = [0, 0, 0, 0, 0, 0, 0];
+        modeEntries.forEach((e) => {
+          if (e.dayIndex >= 0 && e.dayIndex < 7) {
+            sums[e.dayIndex] += getEffectiveAmount(e);
+          }
+        });
+        const maxVal = Math.max(...sums, 1);
+        const topVal = Math.max(...sums);
+        const grid = document.getElementById("daysGrid");
+
+        grid.innerHTML = sums
+          .map((val, idx) => {
+            const heightPct = val > 0 ? Math.max(14, Math.round((val / maxVal) * 100)) : 8;
+            const shortVal = val >= 1000 ? `${Math.round(val / 1000)}k` : val;
+            const isTop = topVal > 0 && val === topVal;
+            return `
+              <button type="button" class="day-col ${state.selectedDay === idx ? "selected" : ""} ${isTop ? "top-day" : ""}" data-day-index="${idx}">
+                <div class="day-bar-wrap">
+                  <div class="day-bar" style="height:${heightPct}%"></div>
+                </div>
+                <span class="day-name">${t.daysShort[idx]}</span>
+                <span class="day-sum">${shortVal}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll(".day-col").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.dayIndex);
+            state.selectedDay = state.selectedDay === idx ? null : idx;
+            renderAll();
+          });
+        });
+      }
+
+      function renderTemplates(t) {
+        const grid = document.getElementById("templatesGrid");
+        grid.innerHTML = t.templates
+          .map(
+            (tpl, idx) => `
+            <button type="button" class="tpl-btn" data-tpl-index="${idx}">
+              <span class="tpl-left"><span>${tpl.icon}</span><span>${tpl.name}</span></span>
+              <span class="tpl-price">${formatNum(tpl.amount)} ${t.currency}</span>
+            </button>
+          `
+          )
+          .join("");
+
+        grid.querySelectorAll(".tpl-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tpl = i18n[state.lang].templates[Number(btn.dataset.tplIndex)];
+            if (!tpl) return;
+            document.getElementById("amountInput").value = tpl.amount;
+            document.getElementById("titleInput").value = tpl.name;
+            updateLiveAmountPreviews();
+            document.getElementById("amountInput").focus();
+          });
+        });
+      }
+
+      function renderReminders(t) {
+        const banner = document.getElementById("reminderBanner");
+        const list = document.getElementById("reminderList");
+        const nowTime = Date.now();
+
+        document.getElementById("remAllBtn").classList.toggle("active", state.reminderFilter === "all");
+        document.getElementById("remOverdueBtn").classList.toggle("active", state.reminderFilter === "overdue");
+
+        const allActiveDue = state.entries.filter((e) => {
+          if (e.type === "spent") return false;
+          const rem = getEffectiveAmount(e);
+          if (rem <= 0 || !e.dueAt) return false;
+          return new Date(e.dueAt).getTime() - nowTime <= 24 * 3600 * 1000;
+        });
+
+        const dueDebts = allActiveDue.filter((item) => {
+          if (state.reminderFilter === "overdue") {
+            return new Date(item.dueAt).getTime() < nowTime;
+          }
+          return true;
+        });
+
+        if (allActiveDue.length === 0 && state.reminderFilter === "all") {
+          banner.classList.remove("visible");
+          return;
+        }
+
+        banner.classList.add("visible");
+        document.getElementById("reminderCount").textContent = `(${dueDebts.length} ${t.countSuffix})`;
+
+        if (dueDebts.length === 0) {
+          list.innerHTML = `<div class="empty-state" style="padding:12px;">${t.emptyList}</div>`;
+          return;
+        }
+
+        list.innerHTML = dueDebts
+          .map((item) => {
+            const isOverdue = new Date(item.dueAt).getTime() < nowTime;
+            const rem = getEffectiveAmount(item);
+            const typeLabel = item.type === "lent" ? t.tabLent : t.tabBorrowed;
+            const occurredLabel = item.type === "borrowed" ? t.takenOnLabel : t.givenOnLabel;
+            const occurredFormatted = item.occurredAt ? formatTimestampText(item.occurredAt) : "";
+            const dueFormatted = formatTimestampText(item.dueAt);
+            return `
+              <div class="reminder-item">
+                <div class="reminder-info">
+                  <strong>${item.person || "—"} • ${formatNum(rem)} ${t.currency}</strong>
+                  <span>${typeLabel} • ${t.dueByLabel}: ${dueFormatted}</span>
+                  ${occurredFormatted ? `<br/><span>${occurredLabel}: ${occurredFormatted}</span>` : ""}<br/>
+                  <span class="reminder-tag ${isOverdue ? "overdue" : "upcoming"}">
+                    ${isOverdue ? t.overdueTag : t.upcomingTag}
+                  </span>
+                </div>
+                <div class="reminder-actions">
+                  <button type="button" class="snooze-btn" data-snooze-id="${item.id}" data-when="evening">${t.snoozeEvening}</button>
+                  <button type="button" class="snooze-btn" data-snooze-id="${item.id}" data-when="tomorrow">${t.snoozeTomorrow}</button>
+                  <button type="button" class="reminder-done-btn" data-done-id="${item.id}">${t.doneBtn}</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        list.querySelectorAll("[data-snooze-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            snoozeReminder(Number(btn.dataset.snoozeId), btn.dataset.when);
+          });
+        });
+
+        list.querySelectorAll("[data-done-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            markDebtFullPaid(Number(btn.dataset.doneId));
+          });
+        });
+      }
+
+      function renderList(modeEntries, t) {
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = modeEntries.filter((e) => {
+          if (state.selectedDay !== null && e.dayIndex !== state.selectedDay) {
+            return false;
+          }
+          if (e.type !== "spent" && state.statusFilter === "unpaid") {
+            if (getEffectiveAmount(e) <= 0) return false;
+          }
+          if (q) {
+            const catMeta = getCategoryMeta(e.type, e.category);
+            const catName = catMeta ? catMeta.label[state.lang] : "";
+            const hay = `${e.title || ""} ${e.person || ""} ${catName}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("listCount").textContent = `${filtered.length} ${t.countSuffix}`;
+        const listEl = document.getElementById("expenseList");
+
+        if (filtered.length === 0) {
+          const msg = q || state.statusFilter !== "all" || state.selectedDay !== null ? t.emptySearch : t.emptyList;
+          listEl.innerHTML = `<div class="empty-state">${msg}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((item) => {
+            const dayBadge = `<span class="badge badge-day">${t.daysFull[item.dayIndex]}</span>`;
+            const catMeta = getCategoryMeta(item.type, item.category);
+            const catBadge = `<span class="badge badge-cat">${catMeta.icon} ${catMeta.label[state.lang]}</span>`;
+            if (item.type === "spent") {
+              return `
+                <div class="item-card">
+                  <div class="item-main">
+                    <div>
+                      <div class="item-title">${item.title}</div>
+                      <div class="item-meta">${dayBadge}${catBadge}</div>
+                    </div>
+                    <div class="item-amount-box">
+                      <div class="item-amount">${formatNum(item.amount)} ${t.currency}</div>
+                    </div>
+                  </div>
+                  <div class="debt-actions">
+                    <button type="button" class="btn-sm btn-delete" data-del-id="${item.id}">🗑</button>
+                  </div>
+                </div>
+              `;
+            }
+
+            const paid = item.paidAmount || 0;
+            const rem = Math.max(0, item.amount - paid);
+            const isSettled = rem === 0;
+            const pct = Math.min(100, Math.round((paid / item.amount) * 100));
+            const occurredLabel = item.type === "borrowed" ? t.takenOnLabel : t.givenOnLabel;
+            const occurredText = item.occurredAt ? formatTimestampText(item.occurredAt) : "";
+            const dueText = item.dueAt ? formatTimestampText(item.dueAt) : "";
+            const isOverdue = !isSettled && item.dueAt && new Date(item.dueAt).getTime() < Date.now();
+
+            const historyHtml =
+              item.repayments && item.repayments.length > 0
+                ? `<div class="repay-history"><strong>${t.historyLabel}:</strong> ${item.repayments
+                    .map((r) => `+${formatNum(r.amount)} ${t.currency}`)
+                    .join(", ")}</div>`
+                : "";
+
+            return `
+              <div class="item-card ${isSettled ? "settled" : ""}">
+                <div class="item-main">
+                  <div>
+                    <div class="item-title">${item.person ? item.person + " — " : ""}${item.title}</div>
+                    <div class="item-meta">
+                      ${dayBadge}
+                      ${catBadge}
+                      ${occurredText ? `<span class="badge badge-ts">🗓 ${occurredLabel}: ${occurredText}</span>` : ""}
+                      ${
+                        isSettled
+                          ? `<span class="badge badge-paid">${t.settledBadge}</span>`
+                          : dueText
+                          ? `<span class="badge ${isOverdue ? "badge-overdue" : "badge-due"}">⏰ ${t.dueByLabel}: ${dueText}</span>`
+                          : ""
+                      }
+                    </div>
+                  </div>
+                  <div class="item-amount-box">
+                    <div class="item-amount">${formatNum(rem)} ${t.currency}</div>
+                    <div class="item-sub-amount">${t.paidText}: ${formatNum(paid)} / ${formatNum(item.amount)}</div>
+                  </div>
+                </div>
+
+                <div class="debt-progress-bar">
+                  <div class="debt-progress-fill" style="width:${pct}%"></div>
+                </div>
+
+                ${historyHtml}
+
+                <div class="debt-actions">
+                  ${
+                    !isSettled
+                      ? `<button type="button" class="btn-sm btn-partial" data-partial-id="${item.id}">${t.partialBtn}</button>
+                         <button type="button" class="btn-sm btn-full-paid" data-full-id="${item.id}">${t.fullPaidBtn}</button>`
+                      : ""
+                  }
+                  <button type="button" class="btn-sm btn-delete" data-del-id="${item.id}">🗑</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll("[data-del-id]").forEach((btn) => {
+          btn.addEventListener("click", () => deleteEntry(Number(btn.dataset.delId)));
+        });
+
+        listEl.querySelectorAll("[data-partial-id]").forEach((btn) => {
+          btn.addEventListener("click", () => openPartialModal(Number(btn.dataset.partialId)));
+        });
+
+        listEl.querySelectorAll("[data-full-id]").forEach((btn) => {
+          btn.addEventListener("click", () => markDebtFullPaid(Number(btn.dataset.fullId)));
+        });
+      }
+
+      function snoozeReminder(id, when) {
+        const item = state.entries.find((e) => e.id === id);
+        if (!item) return;
+        const target = new Date();
+        if (when === "evening") {
+          target.setHours(20, 0, 0, 0);
+          if (target.getTime() <= Date.now()) {
+            target.setDate(target.getDate() + 1);
+            target.setHours(20, 0, 0, 0);
+          }
+        } else {
+          target.setDate(target.getDate() + 1);
+          target.setHours(10, 0, 0, 0);
+        }
+        item.dueAt = toLocalInputValue(target);
+        renderAll();
+      }
+
+      function deleteEntry(id) {
+        const idx = state.entries.findIndex((e) => e.id === id);
+        if (idx === -1) return;
+        const [removed] = state.entries.splice(idx, 1);
+        state.lastDeleted = { item: removed, index: idx };
+
+        const toast = document.getElementById("undoToast");
+        toast.classList.add("show");
+
+        if (state.undoTimer) clearTimeout(state.undoTimer);
+        state.undoTimer = setTimeout(() => {
+          toast.classList.remove("show");
+          state.lastDeleted = null;
+        }, 5000);
+
+        renderAll();
+      }
+
+      document.getElementById("undoBtn").addEventListener("click", () => {
+        if (!state.lastDeleted) return;
+        const { item, index } = state.lastDeleted;
+        state.entries.splice(Math.min(index, state.entries.length), 0, item);
+        state.lastDeleted = null;
+        if (state.undoTimer) clearTimeout(state.undoTimer);
+        document.getElementById("undoToast").classList.remove("show");
+        renderAll();
+      });
+
+      function markDebtFullPaid(id) {
+        const item = state.entries.find((e) => e.id === id);
+        if (!item) return;
+        const rem = getEffectiveAmount(item);
+        if (rem > 0) {
+          item.repayments = item.repayments || [];
+          item.repayments.push({ amount: rem, date: new Date().toLocaleDateString() });
+          item.paidAmount = item.amount;
+        }
+        renderAll();
+      }
+
+      function openPartialModal(id) {
+        const item = state.entries.find((e) => e.id === id);
+        if (!item) return;
+        const t = i18n[state.lang];
+        const rem = getEffectiveAmount(item);
+        state.activePartialId = id;
+
+        document.getElementById("modalInfo").innerHTML = `
+          <strong>${item.person || item.title}</strong><br/>
+          ${t.remainingText}: <strong>${formatNum(rem)} ${t.currency}</strong>
+        `;
+        const input = document.getElementById("partialAmountInput");
+        input.max = rem;
+        input.value = Math.min(rem, 10000);
+        updateLiveAmountPreviews();
+        document.getElementById("partialModal").classList.add("open");
+        input.focus();
+      }
+
+      document.getElementById("amountInput").addEventListener("input", updateLiveAmountPreviews);
+      document.getElementById("partialAmountInput").addEventListener("input", updateLiveAmountPreviews);
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderAll();
+      });
+
+      document.querySelectorAll("[data-status-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.statusFilter = btn.dataset.statusFilter;
+          renderAll();
+        });
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("partialModal").classList.remove("open");
+        state.activePartialId = null;
+      });
+
+      document.getElementById("confirmPartialBtn").addEventListener("click", () => {
+        const item = state.entries.find((e) => e.id === state.activePartialId);
+        const val = Number(document.getElementById("partialAmountInput").value);
+        if (item && val > 0) {
+          const rem = getEffectiveAmount(item);
+          const addPaid = Math.min(rem, val);
+          item.paidAmount = (item.paidAmount || 0) + addPaid;
+          item.repayments = item.repayments || [];
+          item.repayments.push({ amount: addPaid, date: new Date().toLocaleDateString() });
+        }
+        document.getElementById("partialModal").classList.remove("open");
+        state.activePartialId = null;
+        renderAll();
+      });
+
+      document.getElementById("entryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const amount = Number(document.getElementById("amountInput").value);
+        const title = document.getElementById("titleInput").value.trim();
+        const dayIndex = Number(document.getElementById("daySelect").value);
+        const category = document.getElementById("categorySelect").value || "other";
+
+        if (!amount || amount <= 0 || !title) return;
+
+        const newEntry = {
+          id: Date.now(),
+          type: state.mode,
+          category,
+          amount,
+          paidAmount: 0,
+          title,
+          dayIndex,
+          createdAt: new Date().toISOString(),
+          repayments: []
+        };
+
+        if (state.mode !== "spent") {
+          newEntry.person = document.getElementById("personInput").value.trim();
+          newEntry.occurredAt = document.getElementById("occurredInput").value || getRelativeDateTime(0);
+          newEntry.dueAt = document.getElementById("dueInput").value;
+          if (newEntry.dueAt && new Date(newEntry.dueAt).getTime() - Date.now() <= 24 * 3600 * 1000) {
+            playAlertBeep();
+          }
+        }
+
+        state.entries.unshift(newEntry);
+        document.getElementById("amountInput").value = "";
+        document.getElementById("titleInput").value = "";
+        document.getElementById("personInput").value = "";
+        resetDebtDateDefaults();
+        renderAll();
+      });
+
+      document.querySelectorAll(".mode-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mode-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.mode = btn.dataset.mode;
+          state.selectedDay = null;
+          state.statusFilter = "all";
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".compare-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".compare-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.comparePeriod = btn.dataset.period;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".rem-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.reminderFilter = btn.dataset.remFilter;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.lang = btn.dataset.lang;
+          renderAll();
+        });
+      });
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        state.dark = !state.dark;
+        applyTheme();
+        persistState();
+      });
+
+      document.getElementById("toggleLimitEdit").addEventListener("click", () => {
+        const row = document.getElementById("limitEditRow");
+        row.classList.toggle("open");
+        document.getElementById("limitInput").value = state.dailyLimit;
+      });
+
+      document.getElementById("saveLimitBtn").addEventListener("click", () => {
+        const val = Number(document.getElementById("limitInput").value);
+        if (val >= 1000) {
+          state.dailyLimit = val;
+          persistState();
+        }
+        document.getElementById("limitEditRow").classList.remove("open");
+        renderAll();
+      });
+
+      document.getElementById("resetDayFilter").addEventListener("click", () => {
+        state.selectedDay = null;
+        renderAll();
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          dailyLimit: state.dailyLimit,
+          entries: state.entries
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "xarajatlar-3-bosqich.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importBtn").addEventListener("click", () => {
+        document.getElementById("importFileInput").click();
+      });
+
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || !Array.isArray(parsed.entries)) {
+              throw new Error("Invalid format");
+            }
+            state.entries = parsed.entries;
+            if (typeof parsed.dailyLimit === "number" && parsed.dailyLimit >= 1000) {
+              state.dailyLimit = parsed.dailyLimit;
+            }
+            renderAll();
+            showStatus(i18n[state.lang].importSuccess, "ok");
+          } catch (err) {
+            showStatus(i18n[state.lang].importError, "err");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      resetDebtDateDefaults();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
