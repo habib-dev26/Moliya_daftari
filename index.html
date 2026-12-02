@@ -1391,8 +1391,40 @@
       .debt-actions .btn-delete {
         margin-left: 0;
       }
+    
     }
-  </style>
+
+    .news-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .news-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .news-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .news-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+  </style>-
 </head>
 <body>
   <div class="container">
@@ -1442,7 +1474,31 @@
       </div>
       <div id="reminderList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </section>
-
+    <!-- 2 ta foydali yangilik -->
+    <section class="card" id="yangiliklar">
+      <div class="list-header" style="margin-bottom: 10px;">
+        <h2>📰 Foydali yangiliklar</h2>
+        <span class="list-count">2 ta</span>
+      </div>
+      <div class="expense-list">
+        <article class="news-card">
+          <div class="news-card-top">
+            <span>💡 Moliyaviy maslahat</span>
+            <span>02.12.2026</span>
+          </div>
+          <h3>1-yangilik: 50/30/20 qoidasi bilan cho‘ntak pulini tejash</h3>
+          <p>Kunlik pulning 50 foizini zarur xarajatlarga, 30 foizini shaxsiy ehtiyojlarga ajrating, 20 foizini esa zaxira sifatida yig‘ib boring.</p>
+        </article>
+        <article class="news-card">
+          <div class="news-card-top">
+            <span>🔔 Qarz nazorati</span>
+            <span>02.12.2026</span>
+          </div>
+          <h3>2-yangilik: Qarz eslatmalari va qisman to‘lov rejimi</h3>
+          <p>Endi har bir qarz uchun qaytarish sanasini belgilash, muddatni +1 kunga surish va summani bo‘lib-bo‘lib yopish mumkin.</p>
+        </article>
+      </div>
+    </section>
     <!-- Jami summa, Haftalik / Oylik / Yillik taqqoslash va Tahlillar -->
     <section class="card" aria-label="Umumiy hisob va taqqoslash">
       <div class="hero-label" id="heroLabel">Jami ishlatilgan</div>
