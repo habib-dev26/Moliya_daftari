@@ -1424,6 +1424,49 @@
       color: var(--text-muted);
       line-height: 1.45;
     }
+    .feedback-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feedback-card-text h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.feedback-card-text p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.feedback-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.feedback-link-btn:hover {
+  background: var(--primary-hover);
+}
   </style>-
 </head>
 <body>
@@ -1498,6 +1541,21 @@
           <p>Endi har bir qarz uchun qaytarish sanasini belgilash, muddatni +1 kunga surish va summani bo‘lib-bo‘lib yopish mumkin.</p>
         </article>
       </div>
+    </section>
+    <section class="feedback-card" id="fikr-bildirish">
+      <div class="feedback-card-text">
+        <h3 id="feedbackTitle">📝 Fikr-mulohaza so‘rovnomasi</h3>
+        <p id="feedbackDesc">Moliya daftari saytini yaxshilash uchun qisqa so‘rovnomani to‘ldiring.</p>
+      </div>
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLScYK2VxOTTGk1mLcvZfet2Fw62St7-9OdMnJ0bfF6IjZpVQig/viewform?usp=publish-editor"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="feedback-link-btn"
+        id="feedbackBtn"
+      >
+        So‘rovnomani ochish ↗
+      </a>
     </section>
     <!-- Jami summa, Haftalik / Oylik / Yillik taqqoslash va Tahlillar -->
     <section class="card" aria-label="Umumiy hisob va taqqoslash">
@@ -2348,7 +2406,29 @@
         const t = i18n[state.lang];
         applyTheme();
         persistState();
-
+const feedbackTexts = {
+  uz: {
+    title: "📝 Fikr-mulohaza so‘rovnomasi",
+    desc: "Moliya daftari saytini yaxshilash uchun qisqa so‘rovnomani to‘ldiring.",
+    btn: "So‘rovnomani ochish ↗"
+  },
+  ru: {
+    title: "📝 Опрос обратной связи",
+    desc: "Заполните короткий опрос, чтобы помочь улучшить сайт.",
+    btn: "Открыть опрос ↗"
+  },
+  en: {
+    title: "📝 Feedback Survey",
+    desc: "Fill out a quick survey to help improve the app.",
+    btn: "Open survey ↗"
+  }
+};
+const fb = feedbackTexts[state.lang] || feedbackTexts.uz;
+if (document.getElementById("feedbackTitle")) {
+  document.getElementById("feedbackTitle").textContent = fb.title;
+  document.getElementById("feedbackDesc").textContent = fb.desc;
+  document.getElementById("feedbackBtn").textContent = fb.btn;
+}
         document.querySelectorAll(".lang-btn").forEach((b) => {
           b.classList.toggle("active", b.dataset.lang === state.lang);
         });
